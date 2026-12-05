@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Manu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#160d2a;--bg2:#241447;--rose:#ff7aa8;--gold:#ffd9a8;--lilac:#b9a2ff;--ink:#fff7fb;--mut:#cdbfe6;
+--serif:'Cormorant Garamond',Georgia,serif;--script:'Great Vibes','Snell Roundhand',cursive;--sans:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 800px at 20% -10%,var(--bg2),var(--bg));color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+section{position:relative;z-index:1;padding:clamp(70px,12vw,140px) 6vw;max-width:1100px;margin:auto}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,6vw,3.4rem);text-align:center;margin-bottom:.4em}
+.sub{text-align:center;color:var(--mut);max-width:520px;margin:0 auto 3rem}
+/* hero */
+#hero{min-height:100svh;display:grid;place-items:center;text-align:center;perspective:900px}
+.stage{transform-style:preserve-3d;transition:transform .15s ease-out}
+.hello{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,3.5vw,1.6rem);color:var(--gold);transform:translateZ(40px)}
+.name{font-family:var(--script);font-size:clamp(5rem,26vw,13rem);line-height:1;background:linear-gradient(120deg,var(--gold),var(--rose) 45%,var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateZ(90px);filter:drop-shadow(0 20px 40px rgba(255,122,168,.35))}
+.from{font-family:var(--serif);font-size:clamp(1.2rem,4vw,1.8rem);transform:translateZ(60px)}
+.from b{font-family:var(--script);font-weight:400;font-size:1.6em;color:var(--rose)}
+.scroll{position:absolute;bottom:28px;left:50%;translate:-50% 0;color:var(--mut);font-size:.85rem;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+/* letter */
+.env{position:relative;width:min(92%,420px);height:260px;margin:0 auto;cursor:pointer;perspective:900px}
+.env .back,.env .front{position:absolute;inset:0;border-radius:12px}
+.env .back{background:linear-gradient(160deg,#3a2268,#2a1752);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(#4a2c80,#3a2268);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:4}
+.env .front{background:linear-gradient(#321c5e,#241447);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:3}
+.env .seal{position:absolute;left:50%;top:48%;translate:-50% -50%;font-size:2.2rem;z-index:5;transition:opacity .4s;animation:beat 1.4s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+.env .tap{position:absolute;bottom:-34px;width:100%;text-align:center;color:var(--mut);font-size:.9rem}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal,.env.open .tap{opacity:0}
+.paper{max-width:620px;margin:0 auto;max-height:0;overflow:hidden;opacity:0;transition:max-height 1.4s ease,opacity .8s,margin .6s;background:linear-gradient(180deg,#fff9f4,#ffeef3);color:#3b2147;border-radius:10px;padding:0 clamp(22px,5vw,48px);box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.paper.show{max-height:1800px;opacity:1;margin-top:3.5rem;padding:clamp(28px,5vw,52px)}
+.paper h3{font-family:var(--script);font-weight:400;font-size:2.4rem;color:#c2386f}
+.paper p{font-family:var(--serif);font-size:clamp(1.15rem,3.2vw,1.35rem);line-height:1.75;margin:.8rem 0;min-height:1em}
+.paper .sig{font-family:var(--script);font-size:2.2rem;text-align:right;color:#c2386f}
+/* reasons flip */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.flip{height:200px;perspective:800px;cursor:pointer;outline:none}
+.flip i{position:absolute;inset:0;transition:transform .7s;transform-style:preserve-3d}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;text-align:center;padding:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .f{background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.18);font-family:var(--serif);font-size:1.5rem}
+.flip .f span{display:block;font-size:2rem;margin-bottom:6px}
+.flip .b{background:linear-gradient(145deg,var(--rose),#b36bff);transform:rotateY(180deg);font-family:var(--serif);font-size:1.2rem;line-height:1.5;color:#2a0f33}
+.flip.on i,.flip:focus-visible i{transform:rotateY(180deg)}
+.flip:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:18px}
+.flip{position:relative}
+/* gallery */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;perspective:1000px}
+.ph{aspect-ratio:3/4;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(160deg,#3a2268,#5b2c7a);border:1px solid rgba(255,255,255,.15);transition:transform .2s ease-out;transform-style:preserve-3d;display:grid;place-items:center;color:var(--mut);text-align:center;font-size:.9rem}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph em{font-family:var(--serif);position:absolute;left:0;right:0;bottom:0;padding:34px 16px 16px;background:linear-gradient(transparent,rgba(10,4,24,.8));font-size:1.15rem;color:var(--ink);text-align:left}
+/* list */
+.list{max-width:640px;margin:auto;display:grid;gap:14px}
+.list div{padding:18px 22px;border-left:3px solid var(--rose);background:rgba(255,255,255,.05);border-radius:0 14px 14px 0;font-family:var(--serif);font-size:1.3rem}
+/* hearts */
+#heartzone{text-align:center}
+.bigheart{font-size:clamp(5rem,22vw,9rem);cursor:pointer;display:inline-block;animation:beat 1.4s infinite;user-select:none;filter:drop-shadow(0 0 30px rgba(255,122,168,.7));background:none;border:0;line-height:1}
+.count{font-family:var(--serif);font-size:1.4rem;color:var(--gold);margin-top:10px;min-height:2em}
+/* final */
+#final{text-align:center}
+.final-name{font-family:var(--script);font-size:clamp(3rem,13vw,6rem);color:var(--rose)}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:2rem;min-height:56px;position:relative}
+.btn{font:600 1rem var(--sans);padding:14px 30px;border-radius:40px;border:0;cursor:pointer;color:#2a0f33;background:linear-gradient(120deg,var(--gold),var(--rose));box-shadow:0 10px 30px rgba(255,122,168,.35)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--lilac);box-shadow:none}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.answer{font-family:var(--serif);font-size:1.6rem;margin-top:1.5rem;color:var(--gold)}
+footer{position:relative;z-index:1;text-align:center;padding:40px 20px 60px;color:var(--mut);font-size:.9rem}
+.hf{position:fixed;z-index:50;pointer-events:none;animation:up 1.8s ease-out forwards}
+@keyframes up{to{transform:translateY(-220px) scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<section id="hero">
+  <div class="stage" id="stage">
+    <p class="hello">This page is only for you</p>
+    <h1 class="name">Manu</h1>
+    <p class="from">with all my love, <b>Darshan</b></p>
+  </div>
+  <div class="scroll">scroll down ↓</div>
+</section>
+
+<section id="letter">
+  <h2>A letter, just for you</h2>
+  <p class="sub">Tap the envelope to open it.</p>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Open the letter">
+    <div class="back"></div><div class="flap"></div><div class="front"></div>
+    <div class="seal">💌</div><div class="tap">tap to open</div>
+  </div>
+  <div class="paper" id="paper">
+    <h3>My dearest Manu,</h3>
+    <div id="lines"></div>
+    <p class="sig">Yours, Darshan</p>
+  </div>
+</section>
+
+<section id="reasons">
+  <h2>Why you are my favourite person</h2>
+  <p class="sub">Tap a card to read what's behind it.</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section id="memories">
+  <h2>Our moments</h2>
+  <p class="sub">Every picture is a little piece of my heart.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="promises">
+  <h2>My promises to you</h2>
+  <p class="sub">Small words, said with a big heart.</p>
+  <div class="list" id="list"></div>
+</section>
+
+<section id="heartzone">
+  <h2>Send me a little love</h2>
+  <p class="sub">Tap the heart as many times as you like.</p>
+  <button class="bigheart" id="big" aria-label="Send love">❤️</button>
+  <div class="count" id="count"></div>
+</section>
+
+<section id="final">
+  <p class="sub" style="margin-bottom:.5rem">One last question</p>
+  <div class="final-name">Manu, will you always be mine?</div>
+  <div class="btns" id="btns">
+    <button class="btn" id="yes">Yes, always 💖</button>
+    <button class="btn alt" id="no">Let me think…</button>
+  </div>
+  <div class="answer" id="answer" aria-live="polite"></div>
+</section>
+
+<footer>Made with love by Darshan, only for Manu.</footer>
+
+<script>
+/* ====== EDIT THIS PART ====== */
+// 1) Your photos: paste image links or base64 data URLs between the quotes. Leave "" to show a placeholder.
+const PHOTOS = [
+  {src:"", cap:"Add your caption"},
+  {src:"", cap:"Add your caption"},
+  {src:"", cap:"Add your caption"},
+  {src:"", cap:"Add your caption"}
+];
+// 2) The letter: one string per paragraph. Write your own words here.
+const LETTER = [
+  "I don't always say it out loud, so I wanted to write it down where you can read it whenever you like.",
+  "You make ordinary days feel softer. Your smile can fix my worst mood, and your voice is my favourite sound.",
+  "Thank you for your patience, your care, and for simply being you. I'm so lucky that you are mine.",
+  "I can't promise a perfect life, but I can promise to be by your side in every part of it."
+];
+// 3) Reasons (front title, back message)
+const REASONS = [
+  ["💫","Your smile","It lights up my whole world, even on my toughest day."],
+  ["🤍","Your heart","You care so deeply, and I feel it every single day."],
+  ["🌙","Your presence","Being near you feels like home."],
+  ["✨","Just you","You are the best thing that ever happened to me."]
+];
+const PROMISES = [
+  "I will always be honest with you.",
+  "I will listen, even when it's hard.",
+  "I will choose you, every single day.",
+  "I will make you smile when you need it most."
+];
+/* ============================ */
+
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* background: floating hearts & sparkles with depth */
+const cv=$('#fx'),cx=cv.getContext('2d');let W,H,P=[];
+function size(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio}
+addEventListener('resize',size);size();
+const COLORS=['#ff7aa8','#ffd9a8','#b9a2ff','#ff9cc2'];
+for(let i=0;i<(innerWidth<600?28:55);i++)P.push({x:Math.random()*W,y:Math.random()*H,z:.3+Math.random()*1.2,r:(6+Math.random()*14)*devicePixelRatio,c:COLORS[i%4],t:Math.random()*6.28,h:Math.random()<.5});
+function heart(x,y,s){cx.beginPath();cx.moveTo(x,y+s*.3);cx.bezierCurveTo(x,y-s*.2,x-s,y-s*.2,x-s,y+s*.35);cx.bezierCurveTo(x-s,y+s*.8,x,y+s*1.05,x,y+s*1.3);cx.bezierCurveTo(x,y+s*1.05,x+s,y+s*.8,x+s,y+s*.35);cx.bezierCurveTo(x+s,y-s*.2,x,y-s*.2,x,y+s*.3);cx.fill()}
+let mx=0,my=0;
+function draw(){cx.clearRect(0,0,W,H);
+ for(const p of P){p.y-=.25*p.z*devicePixelRatio;p.t+=.012;if(p.y<-40)p.y=H+40;
+  const x=p.x+Math.sin(p.t)*20*p.z+mx*30*p.z,y=p.y+my*20*p.z;
+  cx.globalAlpha=.12+.2*p.z/1.5;cx.fillStyle=p.c;
+  if(p.h)heart(x,y,p.r*p.z);else{cx.beginPath();cx.arc(x,y,p.r*.25*p.z,0,6.28);cx.fill()}}
+ if(!reduce)requestAnimationFrame(draw)}
+draw();
+
+/* hero 3D tilt (mouse + phone tilt) */
+const stage=$('#stage');
+function tilt(nx,ny){mx=nx;my=ny;stage.style.transform=`rotateY(${nx*14}deg) rotateX(${-ny*10}deg)`}
+addEventListener('mousemove',e=>tilt(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5));
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tilt(Math.max(-.5,Math.min(.5,e.gamma/60)),Math.max(-.5,Math.min(.5,(e.beta-45)/90)))});
+
+/* envelope + typed letter */
+const env=$('#env'),paper=$('#paper'),lines=$('#lines');let opened=false;
+function openLetter(){if(opened)return;opened=true;env.classList.add('open');paper.classList.add('show');
+ const els=LETTER.map(()=>{const p=document.createElement('p');lines.appendChild(p);return p});
+ if(reduce){LETTER.forEach((t,i)=>els[i].textContent=t);return}
+ let i=0;(function next(){if(i>=LETTER.length)return;const t=LETTER[i],el=els[i];let k=0;
+  const id=setInterval(()=>{el.textContent=t.slice(0,++k);if(k>=t.length){clearInterval(id);i++;setTimeout(next,350)}},26)})()}
+env.addEventListener('click',openLetter);
+env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+
+/* reasons */
+REASONS.forEach(r=>{const d=document.createElement('div');d.className='flip';d.tabIndex=0;d.setAttribute('role','button');
+ d.innerHTML=`<i><div class="f"><div><span>${r[0]}</span>${r[1]}</div></div><div class="b">${r[2]}</div></i>`;
+ d.onclick=()=>d.classList.toggle('on');d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();d.classList.toggle('on')}};
+ $('#cards').appendChild(d)});
+
+/* gallery with 3D tilt */
+PHOTOS.forEach(p=>{const d=document.createElement('div');d.className='ph';
+ d.innerHTML=(p.src?`<img src="${p.src}" alt="${p.cap}" loading="lazy">`:'<div>📷<br>Your photo here</div>')+`<em>${p.cap}</em>`;
+ d.addEventListener('pointermove',e=>{const b=d.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;d.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg) scale(1.03)`});
+ d.addEventListener('pointerleave',()=>d.style.transform='');
+ $('#grid').appendChild(d)});
+
+PROMISES.forEach(t=>{const d=document.createElement('div');d.textContent=t;$('#list').appendChild(d)});
+
+/* floating hearts on tap */
+function burst(x,y,n=1){for(let i=0;i<n;i++){const h=document.createElement('div');h.className='hf';h.textContent=['❤️','💖','💕','✨'][Math.random()*4|0];
+ h.style.left=x+(Math.random()*80-40)+'px';h.style.top=y+(Math.random()*30-15)+'px';h.style.fontSize=(18+Math.random()*22)+'px';
+ document.body.appendChild(h);setTimeout(()=>h.remove(),1800)}}
+let taps=0;const msgs=["❤️","So sweet…","I felt that 💕","You're my everything","Keep going 😍","Forever yours, Manu"];
+$('#big').addEventListener('click',e=>{taps++;burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2,6);
+ $('#count').textContent=`${taps} ${taps===1?'hug':'hugs'} sent · ${msgs[Math.min(msgs.length-1,Math.floor(taps/4))]}`});
+
+/* final question: the "no" button shy-dodges, "yes" celebrates */
+const no=$('#no'),btns=$('#btns');let dodge=0;
+function run(){dodge++;if(dodge>4){no.textContent='Okay, yes 🥹';no.onclick=()=>$('#yes').click();no.style.transform='';return}
+ const x=(Math.random()-.5)*Math.min(240,innerWidth*.5),y=(Math.random()-.5)*90;no.style.transform=`translate(${x}px,${y}px)`;no.style.transition='transform .25s'}
+no.addEventListener('pointerenter',run);no.addEventListener('click',run);
+$('#yes').addEventListener('click',e=>{$('#answer').textContent='Then I am the luckiest person alive. I love you, Manu. 💖';
+ const b=e.target.getBoundingClientRect();let n=0;const id=setInterval(()=>{burst(b.left+b.width/2,b.top,8);if(++n>8)clearInterval(id)},180)});
+</script>
+</body>
+</html>
